@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>this sentence has already changed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #1a1a1a;
+      padding: 0 clamp(1.5rem, 4vw, 4rem);
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-top: clamp(3rem, 10vw, 7rem);
+      padding-bottom: clamp(4rem, 10vw, 8rem);
+      display: flex;
+      gap: clamp(2rem, 5vw, 5rem);
+      flex-wrap: wrap;
+    }
+
+    .sidebar {
+      width: clamp(200px, 22vw, 260px);
+      flex-shrink: 0;
+      position: sticky;
+      top: clamp(3rem, 8vw, 5rem);
+      align-self: flex-start;
+    }
+
+    .sidebar h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      margin: 0 0 1.2rem 0;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      text-transform: lowercase;
+    }
+
+    .sidebar-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.9;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .sidebar-text p { margin-bottom: 0.8rem; }
+
+    .bibliography {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.5rem;
+      color: rgba(255,255,255,0.2);
+      line-height: 1.6;
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-bottom: clamp(2rem, 5vw, 4rem);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.2rem;
+    }
+
+    .main { flex: 1; min-width: 280px; padding-top: 0.3rem; }
+
+    .line {
+      margin: 0 0 clamp(1rem, 2vw, 1.4rem) 0;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .line .sentence {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+      line-height: 2.1;
+      color: rgba(255,255,255,0.7);
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .line .cite {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.48rem;
+      color: rgba(255,255,255,0.2);
+      margin-top: 0.25rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .shifting-word {
+      display: inline;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 1px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    @media (max-width: 640px) {
+      .sidebar {
+        position: static !important;
+        width: 100% !important;
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid rgba(55,40,30,0.06);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="sidebar">
+      <h1>this sentence has already <span id="title-word" class="shifting-word">changed</span>.</h1>
+      <div class="sidebar-text">
+        <p>A.K. Ramanujan argued that meaning in Indian thought is never fixed — it depends entirely on context. Sixteen paraphrased sentences with a single rotating word each, so the same frame keeps contradicting itself.</p>
+        <p>This feels a bit gimmicky honestly, might delete later. I just really like AKR and didn't come up with better ideas.</p>
+      </div>
+    </div>
+
+    <div class="main" id="lines"></div>
+  </div>
+
+  <div class="bibliography">
+    <span>Ramanujan, A.K. "Is There an Indian Way of Thinking?" <em>Contributions to Indian Sociology</em> 23, no. 1 (1989): 41–58.</span>
+    <span>Ramanujan, A.K. <em>The Striders</em>. Oxford UP, 1966.</span>
+    <span>Ramanujan, A.K. "Three Hundred Ramayanas." In <em>Many Ramayanas</em>, ed. Paula Richman, 22–49. UC Press, 1991.</span>
+    <span>Ramanujan, A.K., trans. <em>Poems of Love and War</em>. Columbia UP, 1985.</span>
+    <span>Ramanujan, A.K., trans. <em>Speaking of Siva</em>. Penguin, 1973.</span>
+    <span>Ramanujan, A.K. "On Translating a Tamil Poem." In <em>Collected Essays</em>, ed. Vinay Dharwadker, 109–20. Oxford UP, 1999.</span>
+  </div>
+
+  <script>
+    var LINES = [
+      { before: "My father kept a planetary almanac and ", slot: ["trusted it completely", "dismissed it as nonsense", "consulted it before every journey", "called astrology a superstition"], after: ". He saw no contradiction.", cite: 'Ramanujan, "Is There an Indian Way," 41.' },
+      { before: "In shop windows I see ", slot: ["myself", "my father", "a stranger", "everyone but myself"], after: ".", cite: 'Ramanujan, "Self-Portrait," in Striders, 23.' },
+      { before: "He called them ", slot: ["tellings", "versions", "variants", "translations"], after: ", and the choice of word changes what you think an original is.", cite: 'Ramanujan, "Three Hundred Ramayanas," 24.' },
+      { before: "Akam meant ", slot: ["interior", "love", "the heart", "the landscape that holds the heart"], after: ". Puram meant everything outside it.", cite: "Ramanujan, Poems of Love and War, 235." },
+      { before: "The rule applies to ", slot: ["everyone equally", "Brahmins differently than Kshatriyas", "the young but not the old", "no one outside its context"], after: ".", cite: 'Ramanujan, "Is There an Indian Way," 46.' },
+      { before: "In one telling, Sita is born from ", slot: ["the earth", "a furrow", "Ravana\u2019s sneeze", "a fire sacrifice"], after: ".", cite: 'Ramanujan, "Three Hundred Ramayanas," 33\u201337.' },
+      { before: "The mountain stands for ", slot: ["union", "the kurinji flower", "the first meeting", "desire"], after: ". The wasteland stands for waiting.", cite: "Ramanujan, Poems of Love and War, 238\u201342." },
+      { before: "For Manu, whether an act is right depends on ", slot: ["who does it", "when it is done", "to whom it is done", "the stage of life"], after: ".", cite: 'Ramanujan, "Is There an Indian Way," 46.' },
+      { before: "No telling is ", slot: ["the original", "a mere retelling", "the whole story", "just a translation"], after: ".", cite: 'Ramanujan, "Three Hundred Ramayanas," 24.' },
+      { before: "A translation is a ", slot: ["transposition", "betrayal", "new poem", "faithful reading"], after: " wearing the original\u2019s name.", cite: 'Ramanujan, "On Translating a Tamil Poem," 114.' },
+      { before: "If they see breasts and long hair they call it woman. If beard and whiskers, ", slot: ["man", "not-woman", "something else entirely"], after: ". The self hovers in between.", cite: "Dasimayya 98, trans. Ramanujan, Speaking of Siva, 110." },
+      { before: "The rich will make temples for Siva. A poor man makes a temple of his ", slot: ["legs", "body", "head"], after: ".", cite: "Basavanna 820, trans. Ramanujan, Speaking of Siva, 19." },
+      { before: "The thunder said Da. The gods heard ", slot: ["restraint", "giving", "compassion"], after: ". Everyone heard what they lacked.", cite: 'Ramanujan, "Is There an Indian Way," 50.' },
+      { before: "The story is the same in two tellings but the ", slot: ["style", "tone", "texture", "import"], after: " is not.", cite: 'Ramanujan, "Three Hundred Ramayanas," 25.' },
+      { before: "Things standing shall fall, but the ", slot: ["moving", "wandering", "living", "unfixed"], after: " shall stay.", cite: "Basavanna 820, trans. Ramanujan, Speaking of Siva, 19." },
+      { before: "Asked to describe a person, Americans said ", slot: ["he is good", "he is nice", "he is friendly", "he is honest"], after: ". Oriyas said he brings sweets.", cite: 'Ramanujan, "Is There an Indian Way," 52.' }
+    ];
+
+    var container = document.getElementById("lines");
+
+    LINES.forEach(function(line, i) {
+      var div = document.createElement("div");
+      div.className = "line";
+
+      var sentence = document.createElement("p");
+      sentence.className = "sentence";
+
+      var beforeText = document.createTextNode(line.before);
+      sentence.appendChild(beforeText);
+
+      var wordSpan = document.createElement("span");
+      wordSpan.className = "shifting-word";
+      wordSpan.textContent = line.slot[0];
+      sentence.appendChild(wordSpan);
+
+      var afterText = document.createTextNode(line.after);
+      sentence.appendChild(afterText);
+
+      var cite = document.createElement("p");
+      cite.className = "cite";
+      cite.textContent = line.cite;
+
+      div.appendChild(sentence);
+      div.appendChild(cite);
+      container.appendChild(div);
+
+      // Staggered fade-in
+      setTimeout(function() { div.classList.add("visible"); }, 800 + i * 400);
+
+      // Word rotation
+      var idx = 0;
+      var variants = line.slot;
+      var intervalDuration = 4500 + Math.random() * 5500;
+      var initialDelay = 1500 + Math.random() * 7000;
+
+      setTimeout(function() {
+        setInterval(function() {
+          wordSpan.style.opacity = "0";
+          wordSpan.style.transform = "translateY(-2px)";
+
+          setTimeout(function() {
+            idx = (idx + 1) % variants.length;
+            wordSpan.textContent = variants[idx];
+            wordSpan.style.transform = "translateY(2px)";
+            wordSpan.style.opacity = "1";
+
+            setTimeout(function() {
+              wordSpan.style.transform = "translateY(0)";
+            }, 600);
+          }, 500);
+        }, intervalDuration);
+      }, initialDelay);
+    });
+
+    // Title word rotation
+    var titleWord = document.getElementById("title-word");
+    var titleVariants = ["changed", "shifted", "moved", "drifted", "self-combusted"];
+    var titleIdx = 0;
+    setTimeout(function() {
+      setInterval(function() {
+        titleWord.style.opacity = "0";
+        titleWord.style.transform = "translateY(-2px)";
+        setTimeout(function() {
+          titleIdx = (titleIdx + 1) % titleVariants.length;
+          titleWord.textContent = titleVariants[titleIdx];
+          titleWord.style.transform = "translateY(2px)";
+          titleWord.style.opacity = "1";
+          setTimeout(function() {
+            titleWord.style.transform = "translateY(0)";
+          }, 600);
+        }, 500);
+      }, 6000);
+    }, 3000);
+  </script>
+</body>
+</html>
