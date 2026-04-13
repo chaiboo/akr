@@ -47,6 +47,3 @@ Every slot combination must be grammatically correct and produce a coherent sent
 - The citations: inline Chicago short-form under each sentence, full bibliography in sidebar.
 - The quiet instability: the page looks like static text until you notice a word has changed.
 
-## Reference implementation
-
-The attached `unsteady-page.jsx` is a working React component. It can be used as-is or adapted into whatever framework the site uses.
